@@ -11,11 +11,11 @@ const gateway = local
 const storageKey = 'starglade.seat.' + protocol + '.' + gateway
 const safe = (value) => String(value).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
 const roleNames = {
-  top: 'Upper lane',
-  mid: 'Crossing',
-  jungle: 'Gardens',
-  carry: 'Lower carry',
-  support: 'Lower support',
+  top: 'Верхняя линия',
+  mid: 'Перекрёсток',
+  jungle: 'Сады',
+  carry: 'Нижний стрелок',
+  support: 'Нижняя поддержка',
 }
 const paths = {
   public: 'M2 12h20M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2Q3 12 12 22Q21 12 12 2',
@@ -32,19 +32,19 @@ const icon = (id) =>
   paths[id] +
   `"/></svg>`
 const errors = {
-  missing: 'This room is closed or the code is incorrect.',
-  expired: 'Your seat has expired. You can join another match.',
-  started: 'This room has already started.',
-  full: 'All ten seats are taken.',
-  sideFull: 'This side is full.',
-  busy: 'The arena is full. Try again shortly or play solo.',
-  capacity: 'All matches are busy. Your room is saved. Try starting again shortly.',
-  timeout: 'This room timed out.',
-  version: 'The game has been updated. Close the other game tabs and reload.',
-  server: 'The server ended this match.',
-  offline: 'The server is unreachable. Check your connection or play solo.',
-  limited: 'Too many requests. Please wait and try again.',
-  taken: 'This pilot is already in the lineup. Choose another.',
+  missing: 'Эта комната закрыта или введён неверный код.',
+  expired: 'Время вашего места истекло. Вы можете присоединиться к другому матчу.',
+  started: 'Матч в этой комнате уже начался.',
+  full: 'Все десять мест заняты.',
+  sideFull: 'На этой стороне нет свободных мест.',
+  busy: 'Арена переполнена. Попробуйте чуть позже или сыграйте в одиночку.',
+  capacity: 'Все арены сейчас заняты. Ваша комната сохранена — попробуйте начать чуть позже.',
+  timeout: 'Время ожидания комнаты истекло.',
+  version: 'Игра обновилась. Закройте остальные вкладки с игрой и обновите страницу.',
+  server: 'Сервер завершил этот матч.',
+  offline: 'Сервер недоступен. Проверьте подключение или сыграйте в одиночку.',
+  limited: 'Слишком много запросов. Подождите немного и попробуйте снова.',
+  taken: 'Этот пилот уже выбран в команде. Выберите другого.',
 }
 function localPick(pilot, slot, round) {
   return {
@@ -125,7 +125,7 @@ export class Online {
     } catch {}
     if (this.token) {
       this.mode = 'resume'
-      this.show(banner('Rejoining your match') + this.leaveButton('Return home'))
+      this.show(banner('Возвращение в матч') + this.leaveButton('На главную'))
       this.resume()
     } else if (code) this.preview(code)
   }
@@ -139,7 +139,7 @@ export class Online {
   clearInvite() {
     if (inviteCode()) history.replaceState(null, '', location.pathname + location.search)
   }
-  leaveButton(label = 'Leave room') {
+  leaveButton(label = 'Выйти из комнаты') {
     return '<button type="button" data-net="leave" class="net-sub">' + label + '</button>'
   }
   show(content, kind = '') {
@@ -162,27 +162,27 @@ export class Online {
   menu(reason) {
     this.mode = 'choose'
     this.show(
-      `<button data-net="cancel" class="net-x" aria-label="Close">` +
+      `<button data-net="cancel" class="net-x" aria-label="Закрыть">` +
         icon('close') +
         `</button>
-    <p class="net-kicker">Starglade · 5v5</p>
-    <h2 id="net-heading">Play online</h2>
-    <p class="net-info">Play as a guest. Bots fill the open seats.</p>
+    <p class="net-kicker">Starglade · 5 на 5</p>
+    <h2 id="net-heading">Играть онлайн</h2>
+    <p class="net-info">Гостевой режим. Свободные места займут боты.</p>
     <div class="net-modes">
      <button data-net="public">` +
         icon('public') +
-        `<span><b>Public match</b><small>Find players on your map</small></span>` +
+        `<span><b>Открытый матч</b><small>Поиск игроков на выбранной арене</small></span>` +
         icon('next') +
         `</button>
      <button data-net="private">` +
         icon('private') +
-        `<span><b>Private room</b><small>Invite friends and pick sides</small></span>` +
+        `<span><b>Приватная комната</b><small>Пригласите друзей и выберите стороны</small></span>` +
         icon('next') +
         `</button>
     </div>
-    <form class="net-join"><label for="net-code">Have a room code?</label>
-      <div><input id="net-code" maxlength="13" placeholder="Room code" spellcheck="false" autocapitalize="characters" autocomplete="off" enterkeyhint="go">
-      <button class="net-gold" type="submit">Join room</button></div>
+    <form class="net-join"><label for="net-code">Есть код комнаты?</label>
+      <div><input id="net-code" maxlength="13" placeholder="Код комнаты" spellcheck="false" autocapitalize="characters" autocomplete="off" enterkeyhint="go">
+      <button class="net-gold" type="submit">Войти</button></div>
     </form><p role="status" id="net-error">` +
         safe(reason || '') +
         `</p>`,
@@ -201,7 +201,7 @@ export class Online {
       case 'join': {
         const code = this.dialog.querySelector('input').value.toUpperCase().replace(/[\s-]/g, '')
         if (!/^[A-Z2-9]{9}$/.test(code)) {
-          this.error('Enter all nine characters.')
+          this.error('Введите все девять символов.')
           return
         }
         this.preview(code)
@@ -228,17 +228,17 @@ export class Online {
         const target = this.dialog.querySelector('[data-net=copy]')
         try {
           await navigator.clipboard.writeText(link.href)
-          target.textContent = 'Link copied'
-          setTimeout(() => (target.innerHTML = icon('copy') + 'Copy invite'), 2200)
+          target.textContent = 'Ссылка скопирована'
+          setTimeout(() => (target.innerHTML = icon('copy') + 'Скопировать приглашение'), 2200)
         } catch {
           const input = document.createElement('input')
           input.readOnly = true
           input.value = link.href
-          input.setAttribute('aria-label', 'Invite link')
+          input.setAttribute('aria-label', 'Ссылка-приглашение')
           target.replaceWith(input)
           input.focus()
           input.select()
-          this.error('Copy the selected link to invite friends.')
+          this.error('Скопируйте выделенную ссылку, чтобы пригласить друзей.')
         }
         break
       }
@@ -314,7 +314,7 @@ export class Online {
   }
   preview(code) {
     this.mode = 'join'
-    this.show(banner('Looking for the room') + this.leaveButton('Cancel'))
+    this.show(banner('Поиск комнаты') + this.leaveButton('Отмена'))
     this.connect({ type: 'peek', code })
   }
   async pick(mode, pref) {
@@ -328,7 +328,7 @@ export class Online {
       this.picker = picker
       if (taken.includes(picker.current.id)) picker.show(pilotIds.find((id) => !taken.includes(id)))
       const root = picker.root
-      const label = { public: 'Find match', private: 'Create room', join: 'Join room' }[mode]
+      const label = { public: 'Найти матч', private: 'Создать комнату', join: 'Войти в комнату' }[mode]
       root.querySelector('[data-launch] span').textContent = label
       if (mode === 'join') {
         for (const item of root.querySelectorAll('.pick-arena button'))
@@ -336,10 +336,10 @@ export class Online {
       }
       if (mode !== 'private') {
         root.querySelector('.pick-rank').innerHTML =
-          '<label>Match</label><div class="net-type">' +
+          '<label>Матч</label><div class="net-type">' +
           icon(mode === 'public' ? 'public' : 'private') +
           '<span>' +
-          (mode === 'public' ? 'Public 5v5' : 'Private 5v5') +
+          (mode === 'public' ? 'Открытый 5 на 5' : 'Приватный 5 на 5') +
           '</span></div>'
       }
       this.observer?.disconnect()
@@ -371,7 +371,7 @@ export class Online {
     this.disabledPicks = this.room.people.filter((p) => p.guest !== this.guest).map((p) => p.pilot)
     const root = this.picker.root
     if (this.editing) {
-      root.querySelector('[data-launch] span').textContent = 'Confirm pilot'
+      root.querySelector('[data-launch] span').textContent = 'Подтвердить пилота'
       for (const el of root.querySelectorAll('.pick-arena button,#rank'))
         el.disabled = true
     }
@@ -400,7 +400,7 @@ export class Online {
       this.lobby()
       return
     }
-    this.show(banner('Joining the arena') + this.leaveButton('Cancel'))
+    this.show(banner('Вход на арену') + this.leaveButton('Отмена'))
     this.connect({ type: this.mode, code: this.room?.code, ...pick })
   }
   lobby() {
@@ -415,7 +415,7 @@ export class Online {
       for (let i = 0; i < 5; i++) {
         const player = seats[i]
         if (!player) {
-          list += '<li class="net-seat net-vacant"><i>✦</i><span>Open seat</span></li>'
+          list += '<li class="net-seat net-vacant"><i>✦</i><span>Свободное место</span></li>'
           continue
         }
         const mine = player === me
@@ -429,14 +429,14 @@ export class Online {
           '.webp">' +
           '<div><b>' +
           safe(player.guest) +
-          (mine ? '<em>You</em>' : '') +
+          (mine ? '<em>Вы</em>' : '') +
           '</b><small>' +
           safe(pilots[player.pilot].name) +
           ' · ' +
-          safe(player.online ? roleNames[player.slot] : 'Reconnecting') +
+          safe(player.online ? roleNames[player.slot] : 'Переподключение') +
           '</small></div>' +
           (player.host
-            ? '<span class="net-host" aria-label="Room host" title="Room host">♛</span>'
+            ? '<span class="net-host" aria-label="Организатор комнаты" title="Организатор комнаты">♛</span>'
             : '') +
           '</li>'
       }
@@ -444,7 +444,7 @@ export class Online {
         '<section class="net-side ' +
         team +
         '"><h3>' +
-        (team === 'tide' ? 'Tide' : 'Ember') +
+        (team === 'tide' ? 'Прилив' : 'Искра') +
         '<small>' +
         seats.length +
         '/5</small></h3><ol>' +
@@ -454,25 +454,25 @@ export class Online {
     }
     const invitation = open
       ? ''
-      : '<div class="net-share"><span>Room code</span><strong>' +
+      : '<div class="net-share"><span>Код комнаты</span><strong>' +
         safe(r.code) +
         '</strong><button data-net="copy">' +
         icon('copy') +
-        'Copy invite</button></div>'
+        'Скопировать приглашение</button></div>'
     const buttons = open
       ? ''
-      : `<button data-net="edit" class="net-sub">Change pilot</button>
+      : `<button data-net="edit" class="net-sub">Сменить пилота</button>
       <button data-net="switch" class="net-sub">` +
         icon('swap') +
-        `Switch sides</button>` +
-        (me?.host ? '<button class="net-gold" data-net="start">Start match</button>' : '')
+        `Сменить сторону</button>` +
+        (me?.host ? '<button class="net-gold" data-net="start">Начать матч</button>' : '')
     this.show(
       '<header><div><p class="net-kicker">' +
-        (open ? 'Public match' : 'Private room') +
+        (open ? 'Открытый матч' : 'Приватная комната') +
         ' · ' +
         safe(arenas[r.theme]) +
         '</p><h2 id="net-heading">' +
-        (open ? 'Finding players' : 'Your party') +
+        (open ? 'Поиск игроков' : 'Ваша группа') +
         '</h2></div>' +
         invitation +
         '</header><div class="net-lineup">' +
@@ -480,26 +480,27 @@ export class Online {
         teamBlock('ember') +
         '</div>' +
         '<p class="net-info" id="net-status" role="status"></p><footer>' +
-        this.leaveButton(open ? 'Cancel search' : 'Leave room') +
+        this.leaveButton(open ? 'Отменить поиск' : 'Выйти из комнаты') +
         buttons +
         '</footer><p id="net-error" role="status"></p>',
       'net-room net-' + r.theme,
     )
     const until = performance.now() + r.seconds * 1000,
       info = this.dialog.querySelector('#net-status')
+    const diffNames = { easy: 'Лёгкие', normal: 'Обычные', hard: 'Сложные' }
     const tick = () => {
       const time = Math.max(0, Math.ceil((until - performance.now()) / 1000))
       info.textContent = open
         ? r.waiting
-          ? 'Arenas are full. You’re in the queue.'
+          ? 'Арены заняты. Вы в очереди.'
           : time
-            ? 'Starting in ' + time + 's · Bots fill open seats'
-            : 'Preparing the match…'
-        : (me?.host ? 'Start when ready.' : 'Waiting for the host.') +
+            ? 'Начало через ' + time + 'с · Боты займут свободные места'
+            : 'Подготовка матча…'
+        : (me?.host ? 'Начинайте, когда будете готовы.' : 'Ожидание организатора.') +
           ' ' +
           (r.people.length === 10
-            ? 'All seats filled.'
-            : safe(r.difficulty[0].toUpperCase() + r.difficulty.slice(1)) + ' bots fill open seats.')
+            ? 'Все места заняты.'
+            : (diffNames[r.difficulty] || safe(r.difficulty)) + ' боты займут свободные места.')
     }
     tick()
     if (open) this.timer = setInterval(tick, 250)
@@ -570,8 +571,8 @@ export class Online {
     this.session?.disconnect()
     this.lostAt ??= Date.now()
     if (Date.now() - this.lostAt > 90000) return this.fatal(errors.expired)
-    if (this.session) this.status('Reconnecting…')
-    else this.show(banner('Reconnecting') + this.leaveButton('Leave room'))
+    if (this.session) this.status('Переподключение…')
+    else this.show(banner('Переподключение') + this.leaveButton('Выйти из комнаты'))
     this.retry = setTimeout(
       () => this.resume(),
       Math.min(4000, 400 * Math.pow(1.55, this.retries++)) + Math.random() * 250,
@@ -613,7 +614,7 @@ export class Online {
     }
     this.show(
       banner(text, 'warning') +
-        '<button class="net-gold" data-net="dismiss">Back to selection</button>',
+        '<button class="net-gold" data-net="dismiss">Вернуться к выбору</button>',
     )
   }
   fatal(text) {
@@ -623,7 +624,7 @@ export class Online {
     this.status('')
     this.ended = true
     this.session?.disconnect()
-    this.show(banner(text, 'warning') + this.leaveButton('Return home'))
+    this.show(banner(text, 'warning') + this.leaveButton('На главную'))
   }
   receive(msg) {
     if (Array.isArray(msg)) return this.session?.frame(msg)
@@ -662,7 +663,7 @@ export class Online {
           this.stopSocket()
           this.save(null)
           this.status('')
-        } else this.fatal(errors[msg.reason] || 'The match has ended.')
+        } else this.fatal(errors[msg.reason] || 'Матч завершён.')
         break
     }
   }
@@ -688,11 +689,11 @@ export class Online {
       if (this.socket !== socket) return
       if (!this.session.game) throw new Error('Pilot could not load')
       this.loading = null
-      this.status('Waiting for players…')
+      this.status('Ожидание игроков…')
       this.send({ type: 'ready' })
     } catch (err) {
       console.error('Loading match', err)
-      if (this.socket === socket) this.fatal('The match could not load. Reload and try again.')
+      if (this.socket === socket) this.fatal('Не удалось загрузить матч. Обновите страницу и попробуйте снова.')
     }
   }
 }

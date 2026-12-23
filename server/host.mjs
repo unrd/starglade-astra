@@ -19,6 +19,7 @@ const types = {
   jpg: 'image/jpeg',
   ico: 'image/x-icon',
   woff2: 'font/woff2',
+  ttf: 'font/ttf',
   mp3: 'audio/mpeg',
   ogg: 'audio/ogg',
 }

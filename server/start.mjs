@@ -1,7 +1,7 @@
 import { makeServer } from './host.mjs'
 const env = process.env
 const external = env.PUBLIC_ORIGIN
-const origins = external ? [external, 'https://kevintngo.github.io'] : []
+const origins = external ? [external, 'https://unrd.github.io'] : []
 const address = env.BIND || '127.0.0.1'
 if (
   address !== '127.0.0.1' &&

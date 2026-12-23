@@ -89,7 +89,7 @@
   flex-shrink: 0;
 }
 #deck .z-filters .role-choice {
-  font-family: 'Starglade Sans', system-ui, sans-serif;
+  font-family: 'Victoria Antiqua', Georgia, serif;
   min-height: 36px;
 }
 #launch .roster-filter .role-choice .pick-mark,
@@ -107,9 +107,9 @@
   min-width: 132px;
   padding: 6px 11px;
   font:
-    600 14px/1 'Starglade Sans',
-    system-ui,
-    sans-serif;
+    600 14px/1 'Victoria Antiqua',
+    Georgia,
+    serif;
   background: linear-gradient(120deg, #34617b42, transparent), var(--plate);
 }
 #launch .pick-arena .theme-choice .pick-mark {
@@ -221,9 +221,9 @@
   padding: 6px;
   width: min(calc(100vw - 18px), max(var(--panel-size), var(--trigger-width)));
   font:
-    550 clamp(16px, 1.26vw, 19px)/1.18 'Starglade Sans',
-    system-ui,
-    sans-serif;
+    550 clamp(16px, 1.26vw, 19px)/1.18 'Victoria Antiqua',
+    Georgia,
+    serif;
   border-radius: 12px;
   border: 1px solid transparent;
   background:

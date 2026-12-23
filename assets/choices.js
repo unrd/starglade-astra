@@ -24,20 +24,20 @@ const icons = {
   lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
 }
 const roles = {
-  '': 'All roles',
-  top: 'Upper lane',
-  mid: 'Crossing',
-  jungle: 'Gardens',
-  carry: 'Carry',
-  support: 'Support',
+  '': 'Все роли',
+  top: 'Верхняя линия',
+  mid: 'Перекрёсток',
+  jungle: 'Сады',
+  carry: 'Стрелок',
+  support: 'Поддержка',
 }
 const narrow = {
-  top: 'Upper',
-  mid: 'Mid',
-  jungle: 'Jungle',
-  support: 'Support',
-  carry: 'Carry',
-  '': 'All roles',
+  top: 'Верх',
+  mid: 'Мид',
+  jungle: 'Сады',
+  support: 'Саппорт',
+  carry: 'Керри',
+  '': 'Все роли',
 }
 function icon(name, css = 'pick-mark') {
   return (
